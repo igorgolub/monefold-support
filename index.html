@@ -3,41 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Get help with Monefold for iPhone, backups, and Apple Wallet import.">
+  <meta name="description" content="Help with Monefold for iPhone. Learn how to track transactions, set up Apple Wallet imports, move your ledger, and contact support.">
   <title>Monefold Support</title>
   <link rel="stylesheet" href="./pages.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <nav class="page-width" aria-label="Monefold pages">
-      <a href="./index.html" aria-current="page">Support</a>
-      <a href="./privacy.html">Privacy Policy</a>
-    </nav>
+    <div class="page-width header-inner">
+      <a class="wordmark" href="./index.html">Monefold</a>
+      <nav aria-label="Site">
+        <a href="./index.html" aria-current="page">Support</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
   </header>
-  <main class="page-width">
-    <h1>Monefold Support</h1>
-    <p>For help with Monefold for iPhone, email <a href="mailto:ig.service.developer@gmail.com">ig.service.developer@gmail.com</a>.</p>
-    <p>Tell us what you were trying to do, what happened, and which iPhone, iOS version and Monefold version you use. If you are using TestFlight, include the build number. You can add a screenshot with personal details hidden. Keep card numbers, passwords and backup files private.</p>
 
-    <section>
-      <h2>Record a transaction</h2>
-      <p>Tap <strong>+</strong> to record an expense, income or transfer. On <strong>Accounts</strong>, select an account to review its balance and transactions. Open <strong>Reports</strong> from <strong>Dashboard</strong> to see spending and income by category. Manage your own categories in <strong>Settings → Categories</strong>.</p>
+  <main id="main" class="page-width">
+    <div class="intro">
+      <h1>Monefold Support</h1>
+      <p>Help with Monefold 1.0 on iPhone. Find answers below or <a href="#contact">contact support</a>.</p>
+    </div>
+
+    <nav class="topic-nav" aria-label="On this page">
+      <a href="#basics">Accounts and transactions</a>
+      <a href="#reports">Reports and exchange rates</a>
+      <a href="#wallet">Apple Wallet imports</a>
+      <a href="#backups">Back up or move your ledger</a>
+      <a href="#privacy-controls">App Lock and privacy controls</a>
+      <a href="#contact">Contact support</a>
+    </nav>
+
+    <section id="basics">
+      <h2>Accounts and transactions</h2>
+      <p>Monefold 1.0 requires an iPhone running iOS 26 or later. On your first launch, choose a base currency and set up your first account. You can start tracking without signing up.</p>
+      <ul>
+        <li>Tap <strong>+</strong> to record an expense, income, or transfer. Choose the account and category, or split an expense across categories.</li>
+        <li>In <strong>Accounts</strong>, choose an account to see its balance and history. Use search and filters to find a transaction, then open it to edit it or record a refund for an eligible purchase.</li>
+        <li>Open <strong>Settings → Categories</strong> to manage expense and income categories and subcategories.</li>
+      </ul>
     </section>
 
-    <section>
-      <h2>Save or restore a backup</h2>
-      <p>Open <strong>Settings → Data → Backups &amp; restore</strong>. To save a copy, tap <strong>Create backup</strong>, then <strong>Save or share backup</strong> and choose where to keep the <code>.mfold</code> file. The same screen lists automatic copies saved on this iPhone.</p>
-      <p>To recover your records, tap <strong>Restore a backup</strong>. Select a saved copy or use <strong>Choose from Files</strong>, then review the summary before confirming. Restoring replaces your active ledger with the selected copy. If you want to keep both versions of your records, save a copy of your current ledger first.</p>
+    <section id="reports">
+      <h2>Reports and exchange rates</h2>
+      <p>Open <strong>Reports</strong> from <strong>Dashboard</strong> to review expenses or income by category. Use the period and account filters to change the scope.</p>
+      <p>Transactions keep their original amounts and currencies. Dashboard and Reports use reference exchange rates for converted totals. If a rate is missing or provisional, the total may be incomplete or marked as a preliminary estimate. It can update when a rate becomes available.</p>
     </section>
 
-    <section>
-      <h2>Check an Apple Wallet import</h2>
-      <p>Open <strong>Settings → Import sources</strong> and check the status of your Wallet connection. In <strong>Shortcuts → Automation</strong>, make sure the Wallet transaction automation is enabled, the card is selected and the automation uses <strong>Import Wallet Payment</strong>. If a purchase appears in <strong>Needs attention</strong>, open it and follow the action shown there. You can record a missing purchase manually using <strong>+</strong>.</p>
+    <section id="wallet">
+      <h2>Apple Wallet imports</h2>
+      <p>Monefold can import eligible Apple Pay purchases through Apple Shortcuts. Start in <strong>Settings → Apple Wallet</strong>.</p>
+      <ol>
+        <li>Turn on <strong>Import Wallet payments</strong> and open the <strong>Shortcuts guide</strong>.</li>
+        <li>In Shortcuts, create a Wallet transaction automation and add <strong>Import Wallet Payment</strong>. Map <strong>Amount</strong>, <strong>Merchant</strong>, and <strong>Card or Pass</strong> from the matching Shortcut Input fields.</li>
+        <li>After a purchase, open <strong>Accounts → To review</strong> if Monefold needs your input. Confirm the account and use <strong>Link card</strong> when a Wallet card name is available. You can manage the association under <strong>Wallet card links</strong>.</li>
+      </ol>
+      <p>If a purchase is missing, check <strong>Import activity</strong> in Monefold, then confirm that the automation is enabled and includes the card you used. Check your account history before entering the purchase manually with <strong>+</strong>.</p>
     </section>
 
-    <section>
-      <h2>Manage App Lock</h2>
-      <p>Open <strong>Settings → App Lock</strong> to change whether Monefold asks for device authentication. If iOS cannot authenticate you, check that Face ID, Touch ID or your device passcode is set up in iOS Settings.</p>
+    <section id="backups">
+      <h2>Back up or move your ledger</h2>
+      <p>Open <strong>Settings → Data → Backups &amp; restore</strong>. Create a backup, then choose <strong>Save or share backup</strong> to keep the <code>.mfold</code> file in Files or another storage location you control. Keep a copy you can reach if your iPhone is lost.</p>
+      <p>On the same or a new iPhone, tap <strong>Restore a backup</strong> and select a saved copy or <strong>Choose from Files</strong>. Review the summary before confirming. Restoring replaces the active ledger. Save a separate backup of your current ledger first if you want to keep it.</p>
+      <p>Automatic backups are saved on your iPhone. Their schedule and history are available in <strong>Backups &amp; restore</strong>.</p>
+    </section>
+
+    <section id="privacy-controls">
+      <h2>App Lock and privacy controls</h2>
+      <p>Open <strong>Settings → App Lock</strong> to require device authentication when you return to Monefold. If authentication fails, check the biometric or passcode settings on your iPhone.</p>
+      <p>Use the Dashboard menu to turn on <strong>Hide amounts</strong>. For Wallet notification previews, open <strong>Settings → Data → Data privacy → Notification previews</strong>. <a href="./privacy.html">Read how Monefold handles your data</a>.</p>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact support</h2>
+      <p>Email <a href="mailto:ig.service.developer@gmail.com">ig.service.developer@gmail.com</a>. Describe what you were trying to do, what happened, and how to reproduce it. Include your iPhone model, iOS version, and Monefold version from <strong>Settings → Help &amp; about</strong>. For TestFlight, include the build number.</p>
+      <p>If a screenshot helps, hide balances, account names, and other personal details. Keep full card numbers, passcodes, and <code>.mfold</code> backups private.</p>
     </section>
   </main>
 </body>
