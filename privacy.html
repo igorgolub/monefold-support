@@ -22,13 +22,13 @@
   <main id="main" class="page-width">
     <div class="intro">
       <h1>Monefold Privacy Policy</h1>
-      <p class="updated">Last updated <time datetime="2026-11-25">November 25, 2026</time></p>
-      <p>This policy covers Monefold 1.0 for iPhone and this support site. Monefold is developed by Igor Golub. You can use the app without creating a Monefold account.</p>
+      <p class="updated">Last updated <time datetime="2026-12-24">December 24, 2026</time></p>
+      <p>This policy covers Monefold for iPhone and this support site. Monefold is developed by Igor Golub. You can use the app without creating a Monefold account.</p>
     </div>
 
     <nav class="topic-nav" aria-label="On this page">
       <a href="#ledger">Your ledger</a>
-      <a href="#wallet">Wallet and device settings</a>
+      <a href="#wallet">Payment imports and device settings</a>
       <a href="#network">What leaves your device</a>
       <a href="#retention">Retention, backups, and deletion</a>
       <a href="#support">Support and beta feedback</a>
@@ -38,23 +38,28 @@
     <section id="ledger">
       <h2>Your ledger stays on your iPhone</h2>
       <p>Monefold stores your financial records in a database on your device. These records can include account names and balances, transactions and notes, categories, and ledger preferences. Optional card fields store a bank name, card network, and the last four digits you enter. Monefold uses these records to maintain your history, calculate balances, and produce reports.</p>
-      <p>Monefold 1.0 has no automatic cloud sync for your ledger. Monefold does not sell your data or use advertising trackers. A backup that you export or that iOS creates is handled as described below.</p>
+      <p>Monefold 1.1 has no automatic cloud sync for your ledger. Monefold does not sell your data or use advertising trackers. A backup that you export or that iOS creates is handled as described below.</p>
     </section>
 
     <section id="wallet">
-      <h2>Apple Wallet and device settings</h2>
+      <h2>Payment imports and device settings</h2>
       <h3>Optional Wallet imports</h3>
-      <p>If you enable Wallet imports and set up an automation in Apple Shortcuts, Monefold receives the fields you pass to <strong>Import Wallet Payment</strong>. Depending on what Wallet provides and how you configure the automation, these can include an amount and currency, a merchant name, card or pass details, or a Monefold account reference. Monefold records when the event arrives. It can keep a card label or recognized four-digit ending to match a payment to an account and avoid duplicates. You can manage saved associations in <strong>Wallet card links</strong>.</p>
+      <p>If you enable Wallet imports and set up an automation in Apple Shortcuts, Monefold receives the fields you pass to <strong>Import Wallet Payment</strong>. Depending on what Wallet provides and how you configure the automation, these can include an amount and currency, a merchant name, card or pass details, or a Monefold account reference. Monefold records when the event arrives. It can keep a card label or recognized four-digit ending to match a payment to an account and avoid duplicates. You can manage saved associations in <strong>Payment imports</strong>.</p>
       <p>Category suggestions learn from your choices on the device. A portable backup can include saved choices and a hashed merchant matching key. It excludes the original incoming Wallet events. You can stop new imports by turning off <strong>Import Wallet payments</strong> in Monefold or disabling the automation in Shortcuts.</p>
+      <h3>Optional bank SMS and notification imports</h3>
+      <p>Starting in Monefold 1.1, you can use Shortcuts to pass selected bank messages to Monefold. The app has no direct access to your inbox or notification history. The fields you pass may include message contents, sender, notification title, subtitle and body, app name and date. Monefold processes these fields on your iPhone. It does not save the full incoming message in its ledger or send it to the developer.</p>
+      <p>For matching, review and duplicate detection, Monefold can keep the import source, recognized bank, delivery and transaction times, transaction type, amount and currency, reported balance, merchant, country, last four card digits and a link to a local account. Portable ledger backups exclude the original bank events and bank source links. Transactions you record are part of your ledger.</p>
+      <p>You can pause or remove a source under <strong>Settings → Payment imports</strong>. Removing a source leaves recorded transactions and past import activity on the device. Disable the corresponding automation in Shortcuts to stop it from passing messages to Monefold.</p>
       <h3>Notifications and App Lock</h3>
-      <p>Wallet alerts are generated on your iPhone. If you enable detailed previews, a notification may show a merchant name or amount. You can change this under <strong>Notification previews</strong> in Monefold or manage notification permissions in iOS.</p>
+      <p>Payment import alerts are generated on your iPhone. If you enable detailed previews, a notification may show a merchant name or amount. You can change this under <strong>Notification previews</strong> in Monefold or manage notification permissions in iOS.</p>
       <p>App Lock uses iOS device authentication. iOS handles Face ID, Touch ID, or your device passcode. Monefold receives the result of the authentication check and stores your App Lock setting.</p>
     </section>
 
     <section id="network">
       <h2>What leaves your device</h2>
       <h3>Exchange rates</h3>
-      <p>For currency conversions, Monefold requests public reference rates from Frankfurter. Requests include currency codes and the date or date range needed. They do not include transaction amounts, account details, merchants, or a ledger identifier. Monefold caches the rates and calculates conversions on your iPhone. Frankfurter states that its public API does not retain IP addresses or request URLs. <a href="https://frankfurter.dev/#faq">Frankfurter API privacy FAQ</a>.</p>
+      <p>For currency conversions, Monefold requests public reference rates from Frankfurter. Requests include currency codes and the date or date range needed. They do not include transaction amounts, account details, merchants, or a ledger identifier. Monefold caches the rates and calculates conversions on your iPhone.</p>
+      <p>Frankfurter uses Cloudflare to deliver and protect its service. Cloudflare processes IP addresses for this purpose. Frankfurter says an invalid request may leave an IP address in a temporary error log. See the <a href="https://frankfurter.dev/#faq">Frankfurter API privacy FAQ</a>.</p>
       <h3>Support site</h3>
       <p>When you open the public Support or Privacy Policy page, your browser connects to GitHub Pages. GitHub logs visitors' IP addresses for security. Monefold does not attach your ledger information to those links. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages data collection</a>.</p>
     </section>
@@ -62,12 +67,12 @@
     <section id="retention">
       <h2>Retention, backups, and deletion</h2>
       <h3>Local records</h3>
-      <p>Your financial records remain on your iPhone until you delete them, reset the ledger, or remove the app and its data. Wallet import history and the information used to prevent repeat imports can remain after you delete a transaction. Wallet delivery test results that record which fields were present expire after 30 days. The test results have a separate retention period from posted transactions.</p>
+      <p>Your financial records remain on your iPhone until you delete them, reset the ledger, or remove the app and its data. Payment import history and the information used to prevent repeat imports can remain after you delete a transaction. Wallet delivery test results that record which fields were present expire after 30 days. The test results have a separate retention period from posted transactions.</p>
       <h3>Backups you control</h3>
       <p>Monefold normally retains the three most recent automatic local backups. It can also keep manual backups and a local copy made before a database update. You can export a portable <code>.mfold</code> file and choose where to save or share it. The export contains financial records and can include attachments from an earlier build. Anyone with access to an exported file can read its contents.</p>
       <p>If you save a file to iCloud Drive or another storage service, that service handles the copy according to your settings. Separately, iOS can include app data in a device backup. <a href="https://support.apple.com/en-us/108770">What iCloud Backup includes</a>.</p>
       <h3>Deleting data</h3>
-      <p>You can delete individual transactions in Monefold. To clear your active ledger, use <strong>Settings → Data → Reset ledger</strong>. This clears accounts, transactions, categories, ledger settings, and local Wallet import data, including card links and category learning. Saved backups remain available after a reset.</p>
+      <p>You can delete individual transactions in Monefold. To clear your active ledger, use <strong>Settings → Data &amp; backups → Reset ledger</strong>. This clears accounts, transactions, categories, ledger settings, and local payment import data, including card links and category learning. Saved backups remain available after a reset.</p>
       <p>To also remove the application's local copies, use <strong>Delete App</strong> in iOS. Manage copies in Files, other storage services, and iOS device backups separately.</p>
     </section>
 

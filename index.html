@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Help with Monefold for iPhone. Learn how to track transactions, set up Apple Wallet imports, move your ledger, and contact support.">
+  <meta name="description" content="Help with Monefold for iPhone. Learn how to track transactions, set up payment imports, move your ledger, and contact support.">
   <title>Monefold Support</title>
   <link rel="stylesheet" href="./pages.css">
 </head>
@@ -22,13 +22,14 @@
   <main id="main" class="page-width">
     <div class="intro">
       <h1>Monefold Support</h1>
-      <p>Help with Monefold 1.0 on iPhone. Find answers below or <a href="#contact">contact support</a>.</p>
+      <p>Help with Monefold on iPhone. Find answers below or <a href="#contact">contact support</a>. Bank message imports and daily transaction groups are available from version 1.1.</p>
     </div>
 
     <nav class="topic-nav" aria-label="On this page">
       <a href="#basics">Accounts and transactions</a>
       <a href="#reports">Reports and exchange rates</a>
       <a href="#wallet">Apple Wallet imports</a>
+      <a href="#bank">Bank messages</a>
       <a href="#backups">Back up or move your ledger</a>
       <a href="#privacy-controls">App Lock and privacy controls</a>
       <a href="#contact">Contact support</a>
@@ -36,11 +37,12 @@
 
     <section id="basics">
       <h2>Accounts and transactions</h2>
-      <p>Monefold 1.0 requires an iPhone running iOS 26 or later. On your first launch, choose a base currency and set up your first account. You can start tracking without signing up.</p>
+      <p>Monefold 1.1 requires an iPhone running iOS 26 or later. On your first launch, choose a base currency and set up your first account. You can start tracking without signing up.</p>
       <ul>
         <li>Tap <strong>+</strong> to record an expense, income, or transfer. Choose the account and category, or split an expense across categories.</li>
         <li>In <strong>Accounts</strong>, choose an account to see its balance and history. Use search and filters to find a transaction, then open it to edit it or record a refund for an eligible purchase.</li>
-        <li>Open <strong>Settings → Categories</strong> to manage expense and income categories and subcategories.</li>
+        <li>In version 1.1, <strong>Accounts</strong> and <strong>Transactions</strong> show one date above each day’s entries. Search and filters keep the matching transactions under their dates.</li>
+        <li>Open <strong>Settings → Categories</strong> to manage categories and subcategories. Edit a category to choose its icon, including icons for subscription services.</li>
       </ul>
     </section>
 
@@ -52,18 +54,34 @@
 
     <section id="wallet">
       <h2>Apple Wallet imports</h2>
-      <p>Monefold can import eligible Apple Pay purchases through Apple Shortcuts. Start in <strong>Settings → Apple Wallet</strong>.</p>
+      <p>Monefold can import eligible Apple Pay purchases through Apple Shortcuts. Start in <strong>Settings → Payment imports</strong>.</p>
       <ol>
-        <li>Turn on <strong>Import Wallet payments</strong> and open the <strong>Shortcuts guide</strong>.</li>
+        <li>Open the Apple Wallet setup instructions and enable Wallet imports.</li>
         <li>In Shortcuts, create a Wallet transaction automation and add <strong>Import Wallet Payment</strong>. Map <strong>Amount</strong>, <strong>Merchant</strong>, and <strong>Card or Pass</strong> from the matching Shortcut Input fields.</li>
-        <li>After a purchase, open <strong>Accounts → To review</strong> if Monefold needs your input. Confirm the account and use <strong>Link card</strong> when a Wallet card name is available. You can manage the association under <strong>Wallet card links</strong>.</li>
+        <li>After a purchase, open <strong>Accounts → To review</strong> if Monefold needs your input. Confirm the account and use <strong>Link card</strong> when a Wallet card name is available. You can manage the association in Payment imports.</li>
       </ol>
       <p>If a purchase is missing, check <strong>Import activity</strong> in Monefold, then confirm that the automation is enabled and includes the card you used. Check your account history before entering the purchase manually with <strong>+</strong>.</p>
     </section>
 
+    <section id="bank">
+      <h2>Bank messages in Monefold 1.1</h2>
+      <p>Start in <strong>Settings → Payment imports</strong>. Choose the source you want to set up. In Shortcuts, limit the automation to messages about payments. Avoid broad filters that could forward private messages or verification codes.</p>
+      <ul>
+        <li><strong>Bank SMS (iOS 26 or later).</strong> Create a Message automation. Filter by a distinctive phrase in payment messages. Add <strong>Import Bank SMS</strong> and map Message to the incoming message content. You can also pass Sender to help Monefold recognize the bank. A content filter works without adding the bank to Contacts.</li>
+        <li><strong>Bank notifications (iOS 27 or later).</strong> Create a Notification automation for the bank app. Add <strong>Import Bank Notification</strong> and map Body to the notification body. Map Title, Subtitle, App and Date when available.</li>
+      </ul>
+      <p>For multiple cards, leave <strong>Account reference</strong> empty. Open <strong>Accounts → To review</strong> after the first payment. Check the account and use <strong>Link card</strong> when offered. Confirm the transaction separately. If two cards share an ending, choose the correct account for the payment.</p>
+      <p>Monefold recognizes selected Priorbank card payment, transfer and credit formats. Other messages may need manual review or be skipped. For a foreign purchase, compare the proposed debit with your bank statement. Check <strong>Import activity</strong> before adding a missing purchase manually.</p>
+      <h3>One purchase appears twice</h3>
+      <p>Open <strong>Import activity</strong> and compare the account, merchant, amount and date. If <strong>Possible duplicate</strong> shows the same purchase, choose <strong>Same payment</strong> to link both sources without changing the balance. Choose <strong>Separate payment</strong> only if you paid twice.</p>
+      <h3>Managing sources</h3>
+      <p>Archiving an account pauses its linked bank sources. After restoring the account, resume each source you want to use. Payments received while paused are not imported when you resume.</p>
+      <p>Removing a source leaves previously recorded transactions in your ledger. Disable the automation in Shortcuts to stop forwarding messages. After restoring a ledger backup, check your automations and set up bank sources again.</p>
+    </section>
+
     <section id="backups">
       <h2>Back up or move your ledger</h2>
-      <p>Open <strong>Settings → Data → Backups &amp; restore</strong>. Create a backup, then choose <strong>Save or share backup</strong> to keep the <code>.mfold</code> file in Files or another storage location you control. Keep a copy you can reach if your iPhone is lost.</p>
+      <p>Open <strong>Settings → Data &amp; backups → Backups &amp; restore</strong>. Create a backup, then choose <strong>Save or share backup</strong> to keep the <code>.mfold</code> file in Files or another storage location you control. Keep a copy you can reach if your iPhone is lost.</p>
       <p>On the same or a new iPhone, tap <strong>Restore a backup</strong> and select a saved copy or <strong>Choose from Files</strong>. Review the summary before confirming. Restoring replaces the active ledger. Save a separate backup of your current ledger first if you want to keep it.</p>
       <p>Automatic backups are saved on your iPhone. Their schedule and history are available in <strong>Backups &amp; restore</strong>.</p>
     </section>
@@ -71,7 +89,7 @@
     <section id="privacy-controls">
       <h2>App Lock and privacy controls</h2>
       <p>Open <strong>Settings → App Lock</strong> to require device authentication when you return to Monefold. If authentication fails, check the biometric or passcode settings on your iPhone.</p>
-      <p>Use the Dashboard menu to turn on <strong>Hide amounts</strong>. For Wallet notification previews, open <strong>Settings → Data → Data privacy → Notification previews</strong>. <a href="./privacy.html">Read how Monefold handles your data</a>.</p>
+      <p>Use the Dashboard menu to turn on <strong>Hide amounts</strong>. For import notification previews, open <strong>Settings → Data &amp; backups → Data privacy → Notification previews</strong>. <a href="./privacy.html">Read how Monefold handles your data</a>.</p>
     </section>
 
     <section id="contact" class="contact">
