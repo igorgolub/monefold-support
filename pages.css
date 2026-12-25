@@ -12,6 +12,31 @@
 
 body {
   margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.languages a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .94rem;
+}
+
+.intro .install {
+  display: inline-block;
+  margin: 0 1rem .5rem 0;
+  padding: .6rem 1rem;
+  border-radius: 2rem;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
 }
 
 .page-width {
