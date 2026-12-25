@@ -69,6 +69,23 @@ body {
   gap: 0 1.1rem;
 }
 
+@media (max-width: 32rem) {
+  .header-inner nav,
+  .languages {
+    gap: 0 .75rem;
+    width: 100%;
+  }
+
+  .header-inner nav a,
+  .languages a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 0;
+    font-size: .875rem;
+  }
+}
+
 .header-inner a {
   padding-block: 0.6rem;
 }

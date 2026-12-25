@@ -88,16 +88,19 @@ next.onclick = () => {
     next.classList.contains('end') ? 0 : target ? topOf(target) : document.documentElement.scrollHeight,
   );
 };
+const header = q('header');
 let ticking = false;
 function progress() {
   const ratio = Math.max(
     0,
     Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)),
   );
-  site.style.setProperty('--shift', reduced.matches ? '0px' : Math.min(75, scrollY * 0.22) + 'px');
-  site.style.setProperty('--read', ratio);
-  next.classList.toggle('end', ratio > 0.995);
-  next.setAttribute('aria-label', ratio > 0.995 ? next.dataset.up : next.dataset.next);
+  header.style.setProperty('--read', ratio);
+  const end = ratio > 0.995;
+  if (end !== next.classList.contains('end')) {
+    next.classList.toggle('end', end);
+    next.setAttribute('aria-label', end ? next.dataset.up : next.dataset.next);
+  }
   ticking = false;
 }
 function schedule() {
@@ -124,5 +127,10 @@ if ('IntersectionObserver' in window && !reduced.matches) {
     { threshold: 0.08 },
   );
   sections.forEach((section) => observer.observe(section));
+  reduced.addEventListener('change', () => {
+    if (!reduced.matches) return;
+    observer.disconnect();
+    sections.forEach((section) => section.classList.add('shown'));
+  });
 } else sections.forEach((section) => section.classList.add('shown'));
 progress();
